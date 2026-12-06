@@ -1,0 +1,33 @@
+# `docker compose up --build` -> ingest + index + API on http://localhost:8000
+#
+# The LLM runs in Ollama on the HOST machine, not in a container: on a Mac, Docker can't
+# use the GPU, and Ollama on the host is much faster. Before starting:
+#     ollama serve              (or open the Ollama app)
+#     ollama pull qwen2.5:3b-instruct
+# Containers reach the host at host.docker.internal (built into Docker Desktop; the
+# extra_hosts line below adds the same name on Linux). On Linux, Ollama listens only on
+# 127.0.0.1 by default: start it with OLLAMA_HOST=0.0.0.0 so the container can reach it.
+# If Ollama is unreachable or the model isn't pulled, the API stops at startup with
+# "Model 'qwen2.5:3b-instruct' is not pulled" or a connection error.
+# With ANTHROPIC_API_KEY set, answers come from Claude and Ollama is not needed.
+services:
+  api:
+    build: .
+    image: attack-rag:latest
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}  # optional: use Claude instead
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Keep the downloaded STIX file, the index and the LLM answer cache between runs.
+      - attack-raw:/app/data/raw
+      - attack-index:/app/data/index
+      - attack-cache:/app/cache
+
+volumes:
+  attack-raw:
+  attack-index:
+  attack-cache:

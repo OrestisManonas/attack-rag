@@ -6,10 +6,15 @@ Two indexes, so retrieval methods can be compared:
             rebuilt in memory from chunks.jsonl when needed instead of being saved
             (no pickle files to version). This module defines how text is tokenized for it.
 
+The dense index is only rebuilt when the chunks or the embedding model changed (checked
+against data/index/index_manifest.json), so restarting the Docker container is quick.
+
 Usage:
-    python -m attack_rag.index
+    python -m attack_rag.index            # rebuild only if out of date
+    python -m attack_rag.index --force    # always rebuild
 """
 
+import argparse
 import json
 import logging
 import re
@@ -139,14 +144,31 @@ def build_dense(chunks: list[dict[str, Any]]) -> int:
     return collection.count()
 
 
+def index_is_current(data_manifest: dict[str, Any], index_manifest: dict[str, Any]) -> bool:
+    """True if the saved index was built from these chunks with this exact model."""
+    return (
+        index_manifest.get("chunks_sha256") == data_manifest["chunks_sha256"]
+        and index_manifest.get("embed_model") == EMBED_MODEL
+        and index_manifest.get("embed_revision") == EMBED_REVISION
+    )
+
+
 def main() -> None:
     """Build the dense index and check the BM25 one; write data/index/index_manifest.json."""
+    parser = argparse.ArgumentParser(description="Build the search indexes.")
+    parser.add_argument("--force", action="store_true", help="rebuild even if up to date")
+    args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    current = json.loads(MANIFEST_PATH.read_text())
+    saved = json.loads(INDEX_MANIFEST_PATH.read_text()) if INDEX_MANIFEST_PATH.exists() else {}
+    if not args.force and index_is_current(current, saved):
+        log.info("Index is up to date (same chunks and model); nothing to do.")
+        return
     chunks = load_chunks()
     n_dense = build_dense(chunks)
     bm25 = build_bm25(chunks)
-    data_manifest = json.loads(MANIFEST_PATH.read_text())
+    data_manifest = current
     manifest = {
         "embed_model": EMBED_MODEL,
         "embed_revision": EMBED_REVISION,

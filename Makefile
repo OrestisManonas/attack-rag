@@ -1,7 +1,7 @@
 # Reproduce everything: `make all`. Each target is one pipeline stage.
 PY := .venv/bin/python
 
-.PHONY: help setup api data index eval-retrieval tune eval-answers eval test lint all
+.PHONY: help setup api docker data index eval-retrieval tune eval-answers eval test lint all
 
 help:           ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -31,6 +31,9 @@ eval: eval-retrieval eval-answers ## reproduce every number in the README
 
 api:            ## run the HTTP API on http://localhost:8000 (docs at /docs)
 	.venv/bin/uvicorn attack_rag.api:app --port 8000
+
+docker:         ## ingest + index + API in Docker (Ollama must run on the host)
+	docker compose up --build
 
 test:           ## run unit tests
 	.venv/bin/pytest -q

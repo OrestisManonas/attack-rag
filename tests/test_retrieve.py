@@ -1,6 +1,7 @@
 """Tests for the retrieval interface: grouping, fusion and the BM25 retriever."""
 
-from attack_rag.index import tokenize
+from attack_rag.config import EMBED_MODEL, EMBED_REVISION
+from attack_rag.index import index_is_current, tokenize
 from attack_rag.retrieve import (
     BM25Retriever,
     Hit,
@@ -97,3 +98,12 @@ def test_hybrid_fuses_its_parts_and_respects_k():
     b = StubRetriever("b", ["Y", "W"])
     hits = HybridRetriever([a, b]).search("q", k=2)
     assert [h["technique_id"] for h in hits] == ["Y", "X"]
+
+
+def test_index_is_rebuilt_only_when_chunks_or_model_change():
+    data = {"chunks_sha256": "abc"}
+    built = {"chunks_sha256": "abc", "embed_model": EMBED_MODEL, "embed_revision": EMBED_REVISION}
+    assert index_is_current(data, built)
+    assert not index_is_current({"chunks_sha256": "new"}, built)
+    assert not index_is_current(data, built | {"embed_revision": "other"})
+    assert not index_is_current(data, {})
