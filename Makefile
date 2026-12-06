@@ -1,7 +1,7 @@
 # Reproduce everything: `make all`. Each target is one pipeline stage.
 PY := .venv/bin/python
 
-.PHONY: help setup data index eval-retrieval tune eval-answers eval test lint all
+.PHONY: help setup api data index eval-retrieval tune eval-answers eval test lint all
 
 help:           ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -28,6 +28,9 @@ eval-answers: tune ## answer + judge dev and test with the selected prompt (need
 	$(PY) -m attack_rag.eval_answers run --split test
 
 eval: eval-retrieval eval-answers ## reproduce every number in the README
+
+api:            ## run the HTTP API on http://localhost:8000 (docs at /docs)
+	.venv/bin/uvicorn attack_rag.api:app --port 8000
 
 test:           ## run unit tests
 	.venv/bin/pytest -q

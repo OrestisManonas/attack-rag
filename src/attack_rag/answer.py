@@ -88,6 +88,11 @@ class Answer:
     served_by: str
     cached: bool
 
+    @property
+    def invalid_citations(self) -> list[str]:
+        """Cited IDs that were not among the retrieved sources (made up or remembered)."""
+        return [c for c in self.citations if c not in self.context_ids]
+
 
 def extract_citations(text: str) -> list[str]:
     """Unique technique IDs mentioned in the text, in order of first appearance."""

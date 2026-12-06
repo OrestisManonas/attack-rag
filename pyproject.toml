@@ -23,6 +23,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
+[project.scripts]
+attack-rag = "attack_rag.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
