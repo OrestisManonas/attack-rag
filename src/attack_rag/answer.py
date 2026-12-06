@@ -32,7 +32,12 @@ REFUSAL_PREFIX = "NOT COVERED"
 _CITATION = re.compile(r"\bT\d{4}(?:\.\d{3})?\b")
 _REFUSAL = re.compile(rf"^\W*{REFUSAL_PREFIX}\b", re.IGNORECASE)
 
-SYSTEM_PROMPT = f"""You answer questions about attacker behavior using ONLY the MITRE ATT&CK \
+# Prompt versions, all tried on dev only (see README). v1 refused too often (it wanted the
+# question's exact words in an excerpt); v2 spelled out when to answer and refused even
+# more; v3 says the excerpts usually contain the answer and keeps the refusal rule short.
+# All are kept so results stay reproducible.
+PROMPTS = {
+    "v1": f"""You answer questions about attacker behavior using ONLY the MITRE ATT&CK \
 excerpts given to you.
 
 Rules:
@@ -42,7 +47,34 @@ e.g. [T1003.001]. Cite only IDs that appear in the excerpt labels, and only the 
 the fact comes from.
 3. If the excerpts do not answer the question, reply with one line: \
 "{REFUSAL_PREFIX}: " followed by a short reason. Do not guess.
-4. Be concise: at most 150 words."""
+4. Be concise: at most 150 words.""",
+    "v2": f"""You answer questions about attacker behavior using ONLY the MITRE ATT&CK \
+excerpts given to you.
+
+Rules:
+1. Use only facts stated in the excerpts. Do not add outside knowledge.
+2. After each sentence that uses an excerpt, cite its technique ID in square brackets, \
+e.g. [T1003.001]. Cite only IDs that appear in the excerpt labels, and only the excerpt \
+the fact comes from.
+3. Questions use everyday words; excerpts use ATT&CK terms. If an excerpt describes the \
+behavior the question asks about, even in different words or more generally, answer from \
+it. If only part of the question is covered, answer that part.
+4. Only if NO excerpt is about what the question asks, reply with one line: \
+"{REFUSAL_PREFIX}: " followed by a short reason. Never guess beyond the excerpts.
+5. Be concise: at most 150 words.""",
+    "v3": f"""Answer the question about attacker behavior using the MITRE ATT&CK excerpts \
+below. The excerpts were selected because they are likely to be relevant, and they usually \
+contain the answer, often in more technical words than the question.
+
+- Explain what the excerpts say about the question, in at most 150 words.
+- Use only facts from the excerpts, no outside knowledge.
+- Cite the technique ID of the excerpt you used after each sentence, e.g. [T1003.001].
+
+Only if none of the excerpts relates to the question at all, reply instead with one line: \
+"{REFUSAL_PREFIX}: " and a short reason.""",
+}
+PROMPT_VERSION = "v1"  # chosen on dev, see results/prompt_tuning_dev.json
+SYSTEM_PROMPT = PROMPTS[PROMPT_VERSION]
 
 
 @dataclass
@@ -97,9 +129,11 @@ class Answerer:
         provider: Provider,
         chunks: dict[str, dict[str, Any]],
         names: dict[str, str],
+        system_prompt: str = SYSTEM_PROMPT,
     ) -> None:
         self.retriever = retriever
         self.provider = provider
+        self.system_prompt = system_prompt
         self.chunks = chunks  # chunk_id -> chunk record
         self.names = names  # technique_id -> name
 
@@ -120,7 +154,7 @@ class Answerer:
             for c in (self.chunks[cid] for cid in chunk_ids)
         ]
         prompt = user_prompt(question, build_context(excerpts))
-        completion, cached = cached_complete(self.provider, SYSTEM_PROMPT, prompt)
+        completion, cached = cached_complete(self.provider, self.system_prompt, prompt)
         text = completion.text.strip()
         blocked = completion.served_by.endswith("(refused)")  # provider safety refusal
         return Answer(
@@ -144,12 +178,17 @@ class Answerer:
         ]
 
 
-def make_answerer(provider_name: str | None = None, model: str | None = None) -> Answerer:
+def make_answerer(
+    provider_name: str | None = None,
+    model: str | None = None,
+    prompt_version: str = PROMPT_VERSION,
+) -> Answerer:
     """The default pipeline: hybrid retrieval + Ollama (or Claude if a key is set)."""
     retrievers = make_retrievers()
     names = {t["id"]: t["name"] for t in read_jsonl(TECHNIQUES_PATH)}
     chunks = retrievers["dense"].by_id
-    return Answerer(retrievers["hybrid"], make_provider(provider_name, model), chunks, names)
+    provider = make_provider(provider_name, model)
+    return Answerer(retrievers["hybrid"], provider, chunks, names, PROMPTS[prompt_version])
 
 
 def main() -> None:

@@ -1,7 +1,7 @@
 # Reproduce everything: `make all`. Each target is one pipeline stage.
 PY := .venv/bin/python
 
-.PHONY: help setup data index eval-retrieval eval test lint all
+.PHONY: help setup data index eval-retrieval tune eval-answers eval test lint all
 
 help:           ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -20,7 +20,14 @@ eval-retrieval: ## Recall@k / MRR of bm25, dense, hybrid on dev and test -> resu
 	$(PY) -m attack_rag.eval_retrieval --split dev
 	$(PY) -m attack_rag.eval_retrieval --split test
 
-eval: eval-retrieval ## reproduce every number in the README (answer evals are added later)
+tune:           ## try every answer prompt version on dev -> results/prompt_tuning_dev.json
+	$(PY) -m attack_rag.eval_answers tune
+
+eval-answers: tune ## answer + judge dev and test with the selected prompt (needs Ollama)
+	$(PY) -m attack_rag.eval_answers run --split dev
+	$(PY) -m attack_rag.eval_answers run --split test
+
+eval: eval-retrieval eval-answers ## reproduce every number in the README
 
 test:           ## run unit tests
 	.venv/bin/pytest -q
