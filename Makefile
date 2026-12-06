@@ -1,7 +1,7 @@
 # Reproduce everything: `make all`. Each target is one pipeline stage.
 PY := .venv/bin/python
 
-.PHONY: help setup data index test lint all
+.PHONY: help setup data index eval-retrieval eval test lint all
 
 help:           ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -16,10 +16,16 @@ data:           ## download pinned ATT&CK STIX, parse, chunk -> data/
 index:          ## build the dense (Chroma) index; BM25 is built in memory when used
 	$(PY) -m attack_rag.index
 
+eval-retrieval: ## Recall@k / MRR of bm25, dense, hybrid on dev and test -> results/
+	$(PY) -m attack_rag.eval_retrieval --split dev
+	$(PY) -m attack_rag.eval_retrieval --split test
+
+eval: eval-retrieval ## reproduce every number in the README (answer evals are added later)
+
 test:           ## run unit tests
 	.venv/bin/pytest -q
 
 lint:           ## check style
 	.venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests
 
-all: data index ## everything (more stages are added as they are built)
+all: data index eval ## everything (more stages are added as they are built)

@@ -23,6 +23,7 @@ from attack_rag.index import build_bm25, chroma_collection, embedder, load_chunk
 # bge v1.5 was trained with this instruction in front of short search queries.
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 RRF_K = 60  # the standard constant from the original RRF paper (Cormack et al., 2009)
+HYBRID_DEPTH = 100  # how deep each method's ranking goes into the fusion
 
 
 class Hit(TypedDict):
@@ -106,9 +107,9 @@ class HybridRetriever:
 
     name = "hybrid"
 
-    def __init__(self, parts: list[Retriever], depth: int = 100) -> None:
+    def __init__(self, parts: list[Retriever], depth: int = HYBRID_DEPTH) -> None:
         self.parts = parts
-        self.depth = depth  # how deep each ranking goes into the fusion
+        self.depth = depth
 
     def search(self, query: str, k: int) -> list[Hit]:
         rankings = [part.search(query, self.depth) for part in self.parts]
