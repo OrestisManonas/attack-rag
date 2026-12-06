@@ -1,0 +1,19 @@
+{
+  "attack_version": "20.1",
+  "source_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json",
+  "source_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+  "techniques": 706,
+  "subtechniques": 479,
+  "without_detection": 0,
+  "chunks": 1481,
+  "chunks_by_kind": {
+    "description": 764,
+    "detection": 717
+  },
+  "chunk_max_tokens": 400,
+  "longest_chunk_tokens": 447,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "embed_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "techniques_sha256": "fda81857d99278c35cb7c67fbdc001f96ad1d9b789f7f4fe5f102ac99017409d",
+  "chunks_sha256": "0d196116425aaac73e8b99608ee0720ca458d63e0df1192869ce622c679f64b9"
+}
