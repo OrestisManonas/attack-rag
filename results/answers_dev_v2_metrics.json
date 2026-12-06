@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-06",
+  "split": "dev",
+  "git_commit": "f3a64de",
+  "settings": {
+    "attack_version": "20.1",
+    "retriever": "hybrid",
+    "top_k": 5,
+    "answer_provider": "ollama",
+    "answer_model": "qwen2.5:3b-instruct",
+    "answer_config": {
+      "options": {
+        "temperature": 0,
+        "seed": 42
+      },
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    "prompt_version": "v2",
+    "system_prompt": "You answer questions about attacker behavior using ONLY the MITRE ATT&CK excerpts given to you.\n\nRules:\n1. Use only facts stated in the excerpts. Do not add outside knowledge.\n2. After each sentence that uses an excerpt, cite its technique ID in square brackets, e.g. [T1003.001]. Cite only IDs that appear in the excerpt labels, and only the excerpt the fact comes from.\n3. Questions use everyday words; excerpts use ATT&CK terms. If an excerpt describes the behavior the question asks about, even in different words or more generally, answer from it. If only part of the question is covered, answer that part.\n4. Only if NO excerpt is about what the question asks, reply with one line: \"NOT COVERED: \" followed by a short reason. Never guess beyond the excerpts.\n5. Be concise: at most 150 words.",
+    "judge_provider": "ollama",
+    "judge_model": "llama3.1:8b",
+    "judge_config": {
+      "options": {
+        "temperature": 0,
+        "seed": 42
+      },
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "format": {
+        "type": "object",
+        "properties": {
+          "unsupported_claim": {
+            "type": "string"
+          },
+          "supported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "unsupported_claim",
+          "supported"
+        ]
+      }
+    },
+    "judge_system_prompt": "You check whether an answer is fully supported by the source excerpts.\nGo through the answer claim by claim. A claim is supported only if the excerpts state it\n(paraphrase is fine). Ignore citation brackets like [T1003] themselves; judge the content.\nRespond with JSON: first \"unsupported_claim\" (quote the first claim that the excerpts do not\nsupport, or \"\" if there is none), then \"supported\" (true only if every claim is supported)."
+  },
+  "metrics": {
+    "n_questions": 20,
+    "n_in_scope": 18,
+    "n_out_of_scope": 2,
+    "citations": 13,
+    "citation_validity": 1.0,
+    "citations_in_refusals": 0,
+    "invalid_citations": [],
+    "citation_correctness": 0.5,
+    "citation_correctness_lenient": 0.5555555555555556,
+    "oos_refusal_rate": 1.0,
+    "false_refusal_rate": 0.3333333333333333,
+    "groundedness": 1.0,
+    "groundedness_in_scope": 1.0,
+    "n_judged": 12,
+    "judge_invalid": 0
+  }
+}

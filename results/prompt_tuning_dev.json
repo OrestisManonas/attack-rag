@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-06",
+  "rule": "The selection rule, fixed before comparing: highest citation_correctness among versions that refuse every out-of-scope dev question (ties: lowest version name).",
+  "selected": "v1",
+  "in_use": "v1",
+  "versions": {
+    "v1": {
+      "citation_validity": 1.0,
+      "citation_correctness": 0.6111111111111112,
+      "citation_correctness_lenient": 0.7222222222222222,
+      "oos_refusal_rate": 1.0,
+      "false_refusal_rate": 0.2777777777777778,
+      "groundedness": 0.8461538461538461,
+      "git_commit": "f3a64de",
+      "answers": "answers_dev_v1.jsonl"
+    },
+    "v2": {
+      "citation_validity": 1.0,
+      "citation_correctness": 0.5,
+      "citation_correctness_lenient": 0.5555555555555556,
+      "oos_refusal_rate": 1.0,
+      "false_refusal_rate": 0.3333333333333333,
+      "groundedness": 1.0,
+      "git_commit": "f3a64de",
+      "answers": "answers_dev_v2.jsonl"
+    },
+    "v3": {
+      "citation_validity": 1.0,
+      "citation_correctness": 0.16666666666666666,
+      "citation_correctness_lenient": 0.2222222222222222,
+      "oos_refusal_rate": 1.0,
+      "false_refusal_rate": 0.5555555555555556,
+      "groundedness": 0.875,
+      "git_commit": "f3a64de",
+      "answers": "answers_dev_v3.jsonl"
+    }
+  }
+}

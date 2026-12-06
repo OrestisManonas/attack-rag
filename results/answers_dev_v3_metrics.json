@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-06",
+  "split": "dev",
+  "git_commit": "f3a64de",
+  "settings": {
+    "attack_version": "20.1",
+    "retriever": "hybrid",
+    "top_k": 5,
+    "answer_provider": "ollama",
+    "answer_model": "qwen2.5:3b-instruct",
+    "answer_config": {
+      "options": {
+        "temperature": 0,
+        "seed": 42
+      },
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    "prompt_version": "v3",
+    "system_prompt": "Answer the question about attacker behavior using the MITRE ATT&CK excerpts below. The excerpts were selected because they are likely to be relevant, and they usually contain the answer, often in more technical words than the question.\n\n- Explain what the excerpts say about the question, in at most 150 words.\n- Use only facts from the excerpts, no outside knowledge.\n- Cite the technique ID of the excerpt you used after each sentence, e.g. [T1003.001].\n\nOnly if none of the excerpts relates to the question at all, reply instead with one line: \"NOT COVERED: \" and a short reason.",
+    "judge_provider": "ollama",
+    "judge_model": "llama3.1:8b",
+    "judge_config": {
+      "options": {
+        "temperature": 0,
+        "seed": 42
+      },
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "format": {
+        "type": "object",
+        "properties": {
+          "unsupported_claim": {
+            "type": "string"
+          },
+          "supported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "unsupported_claim",
+          "supported"
+        ]
+      }
+    },
+    "judge_system_prompt": "You check whether an answer is fully supported by the source excerpts.\nGo through the answer claim by claim. A claim is supported only if the excerpts state it\n(paraphrase is fine). Ignore citation brackets like [T1003] themselves; judge the content.\nRespond with JSON: first \"unsupported_claim\" (quote the first claim that the excerpts do not\nsupport, or \"\" if there is none), then \"supported\" (true only if every claim is supported)."
+  },
+  "metrics": {
+    "n_questions": 20,
+    "n_in_scope": 18,
+    "n_out_of_scope": 2,
+    "citations": 7,
+    "citation_validity": 1.0,
+    "citations_in_refusals": 2,
+    "invalid_citations": [],
+    "citation_correctness": 0.16666666666666666,
+    "citation_correctness_lenient": 0.2222222222222222,
+    "oos_refusal_rate": 1.0,
+    "false_refusal_rate": 0.5555555555555556,
+    "groundedness": 0.875,
+    "groundedness_in_scope": 0.875,
+    "n_judged": 8,
+    "judge_invalid": 0
+  }
+}
