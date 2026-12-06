@@ -14,6 +14,7 @@ TECHNIQUES_PATH = DATA_DIR / "techniques.jsonl"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 EVAL_DIR = ROOT / "eval"
 RESULTS_DIR = ROOT / "results"
+CACHE_DIR = ROOT / "cache"  # saved LLM answers (git-ignored)
 
 # Pinned MITRE ATT&CK release. The file name in attack-stix-data never changes for a
 # version, and the sha256 check catches any difference anyway.
