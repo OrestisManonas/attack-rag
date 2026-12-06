@@ -1,0 +1,1589 @@
+{
+  "date": "2026-12-06",
+  "split": "dev",
+  "n_questions": 18,
+  "git_commit": "9a210d5",
+  "settings": {
+    "attack_version": "20.1",
+    "chunks_sha256": "0d196116425aaac73e8b99608ee0720ca458d63e0df1192869ce622c679f64b9",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "embed_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "rrf_k": 60,
+    "hybrid_depth": 100,
+    "rank_depth": 10,
+    "bootstrap_samples": 1000,
+    "seed": 42
+  },
+  "methods": {
+    "bm25": {
+      "summary": {
+        "strict_recall@1": 0.5,
+        "strict_recall@5": 0.8333333333333334,
+        "strict_recall@10": 0.8888888888888888,
+        "strict_mrr": 0.6736111111111112,
+        "lenient_recall@1": 0.5555555555555556,
+        "lenient_recall@5": 0.8888888888888888,
+        "lenient_recall@10": 0.8888888888888888,
+        "lenient_mrr": 0.7222222222222222
+      },
+      "ci95": {
+        "strict_recall@5": [
+          0.6666666666666666,
+          1.0
+        ],
+        "strict_mrr": [
+          0.4930555555555556,
+          0.8472222222222222
+        ]
+      },
+      "per_question": [
+        {
+          "qid": "q02",
+          "type": "easy",
+          "gold": [
+            "T1558.003"
+          ],
+          "ranked": [
+            "T1558.003",
+            "T1482",
+            "T1566.003",
+            "T1558.002",
+            "T1137",
+            "T1213.001",
+            "T1564",
+            "T1213.002",
+            "T1558.004",
+            "T1036.006"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q09",
+          "type": "paraphrase",
+          "gold": [
+            "T1110.003"
+          ],
+          "ranked": [
+            "T1110.003",
+            "T1110.004",
+            "T1110.001",
+            "T1558.004",
+            "T1556.002",
+            "T1110",
+            "T1566.001",
+            "T1003.006",
+            "T1055.011",
+            "T1489"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q10",
+          "type": "paraphrase",
+          "gold": [
+            "T1550.002"
+          ],
+          "ranked": [
+            "T1550.002",
+            "T1110.002",
+            "T1550.003",
+            "T1558.004",
+            "T1187",
+            "T1021.002",
+            "T1003.005",
+            "T1558.002",
+            "T1059.012",
+            "T1003.008"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q18",
+          "type": "easy",
+          "gold": [
+            "T1218.011"
+          ],
+          "ranked": [
+            "T1218.011",
+            "T1127.002",
+            "T1218",
+            "T1546.017",
+            "T1218.015",
+            "T1055.001",
+            "T1127",
+            "T1127.001",
+            "T1127.003",
+            "T1137.003"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q21",
+          "type": "paraphrase",
+          "gold": [
+            "T1018"
+          ],
+          "ranked": [
+            "T1039",
+            "T1018",
+            "T1557.003",
+            "T1526",
+            "T1218.013",
+            "T1497.003",
+            "T1556.002",
+            "T1105",
+            "T1055.011",
+            "T1025"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.5,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.5
+        },
+        {
+          "qid": "q26",
+          "type": "multi",
+          "gold": [
+            "T1021.002",
+            "T1570"
+          ],
+          "ranked": [
+            "T1039",
+            "T1021.002",
+            "T1570",
+            "T1135",
+            "T1070.005",
+            "T1105",
+            "T1112",
+            "T1018",
+            "T1218.015",
+            "T1006"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.5,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.5
+        },
+        {
+          "qid": "q27",
+          "type": "subtechnique",
+          "gold": [
+            "T1555.003"
+          ],
+          "ranked": [
+            "T1217",
+            "T1555.003",
+            "T1539",
+            "T1204.001",
+            "T1697",
+            "T1552.001",
+            "T1016.002",
+            "T1606.001",
+            "T1552.003",
+            "T1606"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.5,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.5
+        },
+        {
+          "qid": "q28",
+          "type": "paraphrase",
+          "gold": [
+            "T1621"
+          ],
+          "ranked": [
+            "T1621",
+            "T1189",
+            "T1550.002",
+            "T1110.004",
+            "T1110.003",
+            "T1550.003",
+            "T1556.002",
+            "T1555.001",
+            "T1021.004",
+            "T1550.001"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q30",
+          "type": "subtechnique",
+          "gold": [
+            "T1027.002"
+          ],
+          "ranked": [
+            "T1560.001",
+            "T1560.002",
+            "T1560.003",
+            "T1027.002",
+            "T1560",
+            "T1486",
+            "T1588.002",
+            "T1679",
+            "T1027.005",
+            "T1129"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.25,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.25
+        },
+        {
+          "qid": "q31",
+          "type": "subtechnique",
+          "gold": [
+            "T1496.001"
+          ],
+          "ranked": [
+            "T1496.001",
+            "T1176.002",
+            "T1608.003",
+            "T1505.004",
+            "T1553.004",
+            "T1220",
+            "T1518",
+            "T1569.002",
+            "T1584.004",
+            "T1657"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q34",
+          "type": "paraphrase",
+          "gold": [
+            "T1505.003"
+          ],
+          "ranked": [
+            "T1505.004",
+            "T1499.002",
+            "T1491",
+            "T1505.003",
+            "T1071.001",
+            "T1552.003",
+            "T1102.001",
+            "T1594",
+            "T1675",
+            "T1685.006"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.25,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.25
+        },
+        {
+          "qid": "q36",
+          "type": "paraphrase",
+          "gold": [
+            "T1552.001"
+          ],
+          "ranked": [
+            "T1552.001",
+            "T1552.002",
+            "T1016.002",
+            "T1552.008",
+            "T1005",
+            "T1555",
+            "T1697",
+            "T1025",
+            "T1552.003",
+            "T1552"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q37",
+          "type": "multi",
+          "gold": [
+            "T1561",
+            "T1485"
+          ],
+          "ranked": [
+            "T1561",
+            "T1561.001",
+            "T1485",
+            "T1561.002",
+            "T1110.002",
+            "T1135",
+            "T1039",
+            "T1003.005",
+            "T1498.001",
+            "T1212"
+          ],
+          "strict_recall@1": 0.5,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 0.5,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q38",
+          "type": "subtechnique",
+          "gold": [
+            "T1566.002"
+          ],
+          "ranked": [
+            "T1566.002",
+            "T1598.003",
+            "T1566",
+            "T1137",
+            "T1538",
+            "T1078.004",
+            "T1684.002",
+            "T1608.005",
+            "T1566.003",
+            "T1137.004"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q39",
+          "type": "multi",
+          "gold": [
+            "T1539",
+            "T1550.004"
+          ],
+          "ranked": [
+            "T1539",
+            "T1606.001",
+            "T1550.004",
+            "T1598.003",
+            "T1563",
+            "T1134.003",
+            "T1185",
+            "T1563.002",
+            "T1189",
+            "T1556.006"
+          ],
+          "strict_recall@1": 0.5,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 0.5,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q41",
+          "type": "subtechnique",
+          "gold": [
+            "T1204.002"
+          ],
+          "ranked": [
+            "T1036.006",
+            "T1218.002",
+            "T1036.002",
+            "T1548.004",
+            "T1091",
+            "T1218.011",
+            "T1546.017",
+            "T1574.009",
+            "T1566.004",
+            "T1557.004"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 0.0,
+          "lenient_recall@10": 0.0,
+          "lenient_mrr": 0.0
+        },
+        {
+          "qid": "q42",
+          "type": "paraphrase",
+          "gold": [
+            "T1548.002"
+          ],
+          "ranked": [
+            "T1548.006",
+            "T1599",
+            "T1199",
+            "T1134.005",
+            "T1546.011",
+            "T1553.001",
+            "T1102.003",
+            "T1546.008",
+            "T1021.002",
+            "T1059.003"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 0.0,
+          "lenient_recall@10": 0.0,
+          "lenient_mrr": 0.0
+        },
+        {
+          "qid": "q45",
+          "type": "paraphrase",
+          "gold": [
+            "T1219"
+          ],
+          "ranked": [
+            "T1219.002",
+            "T1651",
+            "T1547.015",
+            "T1220",
+            "T1021.005",
+            "T1548.004",
+            "T1525",
+            "T1219",
+            "T1053.006",
+            "T1105"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.125,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        }
+      ]
+    },
+    "dense": {
+      "summary": {
+        "strict_recall@1": 0.4444444444444444,
+        "strict_recall@5": 0.6944444444444444,
+        "strict_recall@10": 0.6944444444444444,
+        "strict_mrr": 0.5879629629629629,
+        "lenient_recall@1": 0.5,
+        "lenient_recall@5": 0.8611111111111112,
+        "lenient_recall@10": 0.8611111111111112,
+        "lenient_mrr": 0.6898148148148148
+      },
+      "ci95": {
+        "strict_recall@5": [
+          0.4444444444444444,
+          0.8888888888888888
+        ],
+        "strict_mrr": [
+          0.375,
+          0.7777777777777778
+        ]
+      },
+      "per_question": [
+        {
+          "qid": "q02",
+          "type": "easy",
+          "gold": [
+            "T1558.003"
+          ],
+          "ranked": [
+            "T1558.003",
+            "T1558",
+            "T1558.005",
+            "T1558.004",
+            "T1550.003",
+            "T1558.001",
+            "T1558.002",
+            "T1534",
+            "T1056.004",
+            "T1546.014"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q09",
+          "type": "paraphrase",
+          "gold": [
+            "T1110.003"
+          ],
+          "ranked": [
+            "T1110.003",
+            "T1110.001",
+            "T1110",
+            "T1201",
+            "T1036.010",
+            "T1078.003",
+            "T1555.005",
+            "T1078",
+            "T1110.004",
+            "T1697"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q10",
+          "type": "paraphrase",
+          "gold": [
+            "T1550.002"
+          ],
+          "ranked": [
+            "T1550.002",
+            "T1557.001",
+            "T1110.002",
+            "T1558.004",
+            "T1187",
+            "T1003.003",
+            "T1649",
+            "T1539",
+            "T1003.008",
+            "T1110"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q18",
+          "type": "easy",
+          "gold": [
+            "T1218.011"
+          ],
+          "ranked": [
+            "T1218.011",
+            "T1574.001",
+            "T1218.008",
+            "T1204.005",
+            "T1106",
+            "T1218.002",
+            "T1574.005",
+            "T1574.011",
+            "T1218.004",
+            "T1218"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q21",
+          "type": "paraphrase",
+          "gold": [
+            "T1018"
+          ],
+          "ranked": [
+            "T1049",
+            "T1018",
+            "T1016.002",
+            "T1665",
+            "T1016",
+            "T1040",
+            "T1082",
+            "T1588",
+            "T1584.008",
+            "T1087"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.5,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.5
+        },
+        {
+          "qid": "q26",
+          "type": "multi",
+          "gold": [
+            "T1021.002",
+            "T1570"
+          ],
+          "ranked": [
+            "T1105",
+            "T1080",
+            "T1570",
+            "T1608.002",
+            "T1129",
+            "T1195.001",
+            "T1537",
+            "T1134",
+            "T1213.006",
+            "T1574.005"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.5,
+          "strict_recall@10": 0.5,
+          "strict_mrr": 0.3333333333333333,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 0.5,
+          "lenient_recall@10": 0.5,
+          "lenient_mrr": 0.3333333333333333
+        },
+        {
+          "qid": "q27",
+          "type": "subtechnique",
+          "gold": [
+            "T1555.003"
+          ],
+          "ranked": [
+            "T1539",
+            "T1555.003",
+            "T1697",
+            "T1185",
+            "T1189",
+            "T1606.001",
+            "T1217",
+            "T1567.003",
+            "T1606",
+            "T1027"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.5,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.5
+        },
+        {
+          "qid": "q28",
+          "type": "paraphrase",
+          "gold": [
+            "T1621"
+          ],
+          "ranked": [
+            "T1621",
+            "T1078",
+            "T1134.003",
+            "T1697",
+            "T1548.004",
+            "T1098",
+            "T1553.001",
+            "T1552.008",
+            "T1564.002",
+            "T1534"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q30",
+          "type": "subtechnique",
+          "gold": [
+            "T1027.002"
+          ],
+          "ranked": [
+            "T1608.001",
+            "T1027",
+            "T1486",
+            "T1560.001",
+            "T1140",
+            "T1027.015",
+            "T1679",
+            "T1574.005",
+            "T1564.012",
+            "T1608.002"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.5
+        },
+        {
+          "qid": "q31",
+          "type": "subtechnique",
+          "gold": [
+            "T1496.001"
+          ],
+          "ranked": [
+            "T1496.001",
+            "T1204.005",
+            "T1496",
+            "T1204.003",
+            "T1190",
+            "T1563.001",
+            "T1218.004",
+            "T1480",
+            "T1204",
+            "T1176.002"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q34",
+          "type": "paraphrase",
+          "gold": [
+            "T1505.003"
+          ],
+          "ranked": [
+            "T1189",
+            "T1102.002",
+            "T1102.003",
+            "T1505.003",
+            "T1539",
+            "T1036.012",
+            "T1202",
+            "T1648",
+            "T1102",
+            "T1491"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.25,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.25
+        },
+        {
+          "qid": "q36",
+          "type": "paraphrase",
+          "gold": [
+            "T1552.001"
+          ],
+          "ranked": [
+            "T1027",
+            "T1005",
+            "T1564.012",
+            "T1027.013",
+            "T1140",
+            "T1083",
+            "T1564.005",
+            "T1110",
+            "T1595.003",
+            "T1110.002"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 0.0,
+          "lenient_recall@10": 0.0,
+          "lenient_mrr": 0.0
+        },
+        {
+          "qid": "q37",
+          "type": "multi",
+          "gold": [
+            "T1561",
+            "T1485"
+          ],
+          "ranked": [
+            "T1485",
+            "T1561.001",
+            "T1561.002",
+            "T1561",
+            "T1490",
+            "T1495",
+            "T1499.004",
+            "T1653",
+            "T1564.005",
+            "T1565.001"
+          ],
+          "strict_recall@1": 0.5,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 0.5,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q38",
+          "type": "subtechnique",
+          "gold": [
+            "T1566.002"
+          ],
+          "ranked": [
+            "T1566.002",
+            "T1684.002",
+            "T1606",
+            "T1566",
+            "T1598.003",
+            "T1114.002",
+            "T1684.001",
+            "T1199",
+            "T1538",
+            "T1136.003"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q39",
+          "type": "multi",
+          "gold": [
+            "T1539",
+            "T1550.004"
+          ],
+          "ranked": [
+            "T1539",
+            "T1550.004",
+            "T1606.001",
+            "T1185",
+            "T1697",
+            "T1621",
+            "T1556.006",
+            "T1606",
+            "T1111",
+            "T1134.003"
+          ],
+          "strict_recall@1": 0.5,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 0.5,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q41",
+          "type": "subtechnique",
+          "gold": [
+            "T1204.002"
+          ],
+          "ranked": [
+            "T1204.001",
+            "T1204.004",
+            "T1204",
+            "T1204.005",
+            "T1547.009",
+            "T1574.005",
+            "T1674",
+            "T1574.006",
+            "T1574.008",
+            "T1127.002"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.3333333333333333
+        },
+        {
+          "qid": "q42",
+          "type": "paraphrase",
+          "gold": [
+            "T1548.002"
+          ],
+          "ranked": [
+            "T1699",
+            "T1056.002",
+            "T1698",
+            "T1546.008",
+            "T1112",
+            "T1202",
+            "T1528",
+            "T1548.004",
+            "T1134",
+            "T1697"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 0.0,
+          "lenient_recall@10": 0.0,
+          "lenient_mrr": 0.0
+        },
+        {
+          "qid": "q45",
+          "type": "paraphrase",
+          "gold": [
+            "T1219"
+          ],
+          "ranked": [
+            "T1219.002",
+            "T1204.005",
+            "T1648",
+            "T1567.004",
+            "T1102.003",
+            "T1563.001",
+            "T1219.003",
+            "T1480",
+            "T1592.002",
+            "T1491.002"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "strict_recall@1": 0.5833333333333334,
+        "strict_recall@5": 0.8333333333333334,
+        "strict_recall@10": 0.8888888888888888,
+        "strict_mrr": 0.732010582010582,
+        "lenient_recall@1": 0.6388888888888888,
+        "lenient_recall@5": 0.8333333333333334,
+        "lenient_recall@10": 0.9444444444444444,
+        "lenient_mrr": 0.7826278659611993
+      },
+      "ci95": {
+        "strict_recall@5": [
+          0.6666666666666666,
+          1.0
+        ],
+        "strict_mrr": [
+          0.5394179894179894,
+          0.8968253968253967
+        ]
+      },
+      "per_question": [
+        {
+          "qid": "q02",
+          "type": "easy",
+          "gold": [
+            "T1558.003"
+          ],
+          "ranked": [
+            "T1558.003",
+            "T1558.002",
+            "T1558.004",
+            "T1482",
+            "T1566.003",
+            "T1548.004",
+            "T1684",
+            "T1546.011",
+            "T1558",
+            "T1558.005"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q09",
+          "type": "paraphrase",
+          "gold": [
+            "T1110.003"
+          ],
+          "ranked": [
+            "T1110.003",
+            "T1110.001",
+            "T1110",
+            "T1110.004",
+            "T1201",
+            "T1036.010",
+            "T1003.006",
+            "T1078.003",
+            "T1078.001",
+            "T1110.002"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q10",
+          "type": "paraphrase",
+          "gold": [
+            "T1550.002"
+          ],
+          "ranked": [
+            "T1550.002",
+            "T1110.002",
+            "T1558.004",
+            "T1187",
+            "T1003.008",
+            "T1649",
+            "T1550.004",
+            "T1003.005",
+            "T1557.001",
+            "T1528"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q18",
+          "type": "easy",
+          "gold": [
+            "T1218.011"
+          ],
+          "ranked": [
+            "T1218.011",
+            "T1218",
+            "T1055.001",
+            "T1218.002",
+            "T1218.012",
+            "T1547.004",
+            "T1218.015",
+            "T1127.002",
+            "T1218.008",
+            "T1127.001"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q21",
+          "type": "paraphrase",
+          "gold": [
+            "T1018"
+          ],
+          "ranked": [
+            "T1018",
+            "T1039",
+            "T1046",
+            "T1669",
+            "T1016",
+            "T1557.003",
+            "T1010",
+            "T1580",
+            "T1518.001",
+            "T1001"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q26",
+          "type": "multi",
+          "gold": [
+            "T1021.002",
+            "T1570"
+          ],
+          "ranked": [
+            "T1570",
+            "T1105",
+            "T1039",
+            "T1021.002",
+            "T1213.006",
+            "T1135",
+            "T1213",
+            "T1112",
+            "T1537",
+            "T1003.003"
+          ],
+          "strict_recall@1": 0.5,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 0.5,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q27",
+          "type": "subtechnique",
+          "gold": [
+            "T1555.003"
+          ],
+          "ranked": [
+            "T1539",
+            "T1555.003",
+            "T1217",
+            "T1697",
+            "T1606.001",
+            "T1606",
+            "T1176.001",
+            "T1201",
+            "T1550.004",
+            "T1110.002"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.5,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.5
+        },
+        {
+          "qid": "q28",
+          "type": "paraphrase",
+          "gold": [
+            "T1621"
+          ],
+          "ranked": [
+            "T1621",
+            "T1110.003",
+            "T1110.001",
+            "T1189",
+            "T1550.002",
+            "T1550.003",
+            "T1110",
+            "T1098",
+            "T1684.001",
+            "T1564.002"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q30",
+          "type": "subtechnique",
+          "gold": [
+            "T1027.002"
+          ],
+          "ranked": [
+            "T1560.001",
+            "T1486",
+            "T1560.002",
+            "T1679",
+            "T1560",
+            "T1560.003",
+            "T1027.002",
+            "T1027.015",
+            "T1027.005",
+            "T1027"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.14285714285714285,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 0.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.14285714285714285
+        },
+        {
+          "qid": "q31",
+          "type": "subtechnique",
+          "gold": [
+            "T1496.001"
+          ],
+          "ranked": [
+            "T1496.001",
+            "T1176.002",
+            "T1496",
+            "T1204.005",
+            "T1204.003",
+            "T1608.003",
+            "T1657",
+            "T1574.005",
+            "T1190",
+            "T1176.001"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q34",
+          "type": "paraphrase",
+          "gold": [
+            "T1505.003"
+          ],
+          "ranked": [
+            "T1505.003",
+            "T1491",
+            "T1505.004",
+            "T1189",
+            "T1102.002",
+            "T1102.003",
+            "T1567.004",
+            "T1036.012",
+            "T1071.001",
+            "T1567.003"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q36",
+          "type": "paraphrase",
+          "gold": [
+            "T1552.001"
+          ],
+          "ranked": [
+            "T1005",
+            "T1025",
+            "T1552.001",
+            "T1110",
+            "T1039",
+            "T1555",
+            "T1552",
+            "T1552.002",
+            "T1552.004",
+            "T1697"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.3333333333333333,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.3333333333333333
+        },
+        {
+          "qid": "q37",
+          "type": "multi",
+          "gold": [
+            "T1561",
+            "T1485"
+          ],
+          "ranked": [
+            "T1485",
+            "T1561.001",
+            "T1561",
+            "T1561.002",
+            "T1490",
+            "T1486",
+            "T1495",
+            "T1498",
+            "T1039",
+            "T1564.005"
+          ],
+          "strict_recall@1": 0.5,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 0.5,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q38",
+          "type": "subtechnique",
+          "gold": [
+            "T1566.002"
+          ],
+          "ranked": [
+            "T1566.002",
+            "T1598.003",
+            "T1566",
+            "T1684.002",
+            "T1538",
+            "T1114.002",
+            "T1078.004",
+            "T1137.004",
+            "T1199",
+            "T1189"
+          ],
+          "strict_recall@1": 1.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q39",
+          "type": "multi",
+          "gold": [
+            "T1539",
+            "T1550.004"
+          ],
+          "ranked": [
+            "T1539",
+            "T1550.004",
+            "T1606.001",
+            "T1185",
+            "T1134.003",
+            "T1556.006",
+            "T1621",
+            "T1606",
+            "T1598.003",
+            "T1189"
+          ],
+          "strict_recall@1": 0.5,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 1.0,
+          "lenient_recall@1": 0.5,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        },
+        {
+          "qid": "q41",
+          "type": "subtechnique",
+          "gold": [
+            "T1204.002"
+          ],
+          "ranked": [
+            "T1548.004",
+            "T1036.007",
+            "T1218.011",
+            "T1574.008",
+            "T1574.005",
+            "T1583.008",
+            "T1204.001",
+            "T1574.009",
+            "T1204",
+            "T1204.004"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 0.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 0.1111111111111111
+        },
+        {
+          "qid": "q42",
+          "type": "paraphrase",
+          "gold": [
+            "T1548.002"
+          ],
+          "ranked": [
+            "T1546.008",
+            "T1056.002",
+            "T1699",
+            "T1698",
+            "T1546.011",
+            "T1127",
+            "T1548.004",
+            "T1112",
+            "T1202",
+            "T1700"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 0.0,
+          "strict_recall@10": 0.0,
+          "strict_mrr": 0.0,
+          "lenient_recall@1": 0.0,
+          "lenient_recall@5": 0.0,
+          "lenient_recall@10": 0.0,
+          "lenient_mrr": 0.0
+        },
+        {
+          "qid": "q45",
+          "type": "paraphrase",
+          "gold": [
+            "T1219"
+          ],
+          "ranked": [
+            "T1219.002",
+            "T1651",
+            "T1219.003",
+            "T1592.002",
+            "T1219",
+            "T1480",
+            "T1548",
+            "T1176.002",
+            "T1569",
+            "T1105"
+          ],
+          "strict_recall@1": 0.0,
+          "strict_recall@5": 1.0,
+          "strict_recall@10": 1.0,
+          "strict_mrr": 0.2,
+          "lenient_recall@1": 1.0,
+          "lenient_recall@5": 1.0,
+          "lenient_recall@10": 1.0,
+          "lenient_mrr": 1.0
+        }
+      ]
+    }
+  },
+  "paired": {
+    "strict_recall@5": {
+      "hybrid - bm25": {
+        "diff": 0.0,
+        "ci_low": -0.16666666666666666,
+        "ci_high": 0.16666666666666666,
+        "p_not_better": 0.653
+      },
+      "hybrid - dense": {
+        "diff": 0.1388888888888889,
+        "ci_low": 0.0,
+        "ci_high": 0.3055555555555556,
+        "p_not_better": 0.036
+      }
+    },
+    "strict_mrr": {
+      "hybrid - bm25": {
+        "diff": 0.05839947089947089,
+        "ci_low": -0.0632936507936508,
+        "ci_high": 0.18472222222222223,
+        "p_not_better": 0.198
+      },
+      "hybrid - dense": {
+        "diff": 0.14404761904761906,
+        "ci_low": 0.04603174603174603,
+        "ci_high": 0.2675925925925926,
+        "p_not_better": 0.0
+      }
+    }
+  }
+}
