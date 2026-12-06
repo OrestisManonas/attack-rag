@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attack-rag"
+version = "0.1.0"
+description = "Question answering over MITRE ATT&CK with measured retrieval and answer quality."
+requires-python = ">=3.11"
+# Loose ranges here; exact versions are pinned in requirements.txt (pip freeze).
+dependencies = [
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "sentence-transformers>=3.0",
+    "transformers>=4.40",
+    "chromadb>=0.5",
+    "rank-bm25>=0.2.2",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "anthropic>=0.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
