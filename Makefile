@@ -1,7 +1,7 @@
 # Reproduce everything: `make all`. Each target is one pipeline stage.
 PY := .venv/bin/python
 
-.PHONY: help setup data test lint all
+.PHONY: help setup data index test lint all
 
 help:           ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -13,10 +13,13 @@ setup:          ## create the virtualenv and install pinned dependencies
 data:           ## download pinned ATT&CK STIX, parse, chunk -> data/
 	$(PY) -m attack_rag.ingest
 
+index:          ## build the dense (Chroma) index; BM25 is built in memory when used
+	$(PY) -m attack_rag.index
+
 test:           ## run unit tests
 	.venv/bin/pytest -q
 
 lint:           ## check style
 	.venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests
 
-all: data       ## everything (more stages are added as they are built)
+all: data index ## everything (more stages are added as they are built)
