@@ -26,6 +26,7 @@ tune:           ## try every answer prompt version on dev -> results/prompt_tuni
 eval-answers: tune ## answer + judge dev and test with the selected prompt (needs Ollama)
 	$(PY) -m attack_rag.eval_answers run --split dev
 	$(PY) -m attack_rag.eval_answers run --split test
+	$(PY) -m attack_rag.eval_answers agreement --split test --labels eval/human_check_test.csv
 
 eval: eval-retrieval eval-answers ## reproduce every number in the README
 
@@ -41,4 +42,4 @@ test:           ## run unit tests
 lint:           ## check style
 	.venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests
 
-all: data index eval ## everything (more stages are added as they are built)
+all: data index eval ## everything: data, index, every evaluation
