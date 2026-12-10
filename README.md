@@ -354,3 +354,12 @@ Every step was reviewed by an AI code reviewer (a Claude subagent) before it was
 committed. Several fixes came from those reviews: zero-score BM25 hits polluting the
 hybrid ranking, chunks over the token limit, the Kerberoasting merge, and making the
 prompt-tuning table reproducible.
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+The ATT&CK data in `data/` comes from MITRE ATT&CK® (v20.1) and is used under the
+[ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/):
+© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission
+of The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE
+Corporation.
